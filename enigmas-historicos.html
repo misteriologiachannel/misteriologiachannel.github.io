@@ -323,6 +323,54 @@ footer{border-top:1px solid var(--line);padding:50px 0 40px;background:rgba(0,0,
   .reveal{opacity:1;transform:none;transition:none}
   html{scroll-behavior:auto}
 }
+/* ===== MUNDO ===== */
+.world-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:8px}
+.w-card{position:relative;background:linear-gradient(160deg,rgba(15,23,42,.82),rgba(15,23,42,.55));border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:8px;overflow:hidden;transition:transform .3s,border-color .3s}
+.w-card::after{content:"";position:absolute;top:-40px;right:-40px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,var(--gold-a),transparent 70%);opacity:0;transition:opacity .4s}
+.w-card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.w-card:hover::after{opacity:1}
+.w-tag{align-self:flex-start;font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;font-weight:800;color:var(--c,#e2b45a);border:1px solid color-mix(in srgb,var(--c,#e2b45a) 45%,transparent);background:color-mix(in srgb,var(--c,#e2b45a) 12%,transparent);padding:4px 9px;border-radius:999px}
+.w-card h3{font-size:17px;letter-spacing:-.2px;line-height:1.3}
+.w-card p{font-size:13.2px;line-height:1.55;color:var(--muted);flex:1}
+.w-go{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.4px}
+
+/* ===== ACTUALIDAD ===== */
+.live-box{background:linear-gradient(165deg,rgba(15,23,42,.85),rgba(15,23,42,.6));border:1px solid var(--line);border-radius:16px;padding:20px 22px;position:relative;overflow:hidden}
+.live-box::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.live-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.live-tab{background:transparent;border:1px solid var(--line);color:var(--muted);padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer;transition:all .25s;font-family:inherit}
+.live-tab:hover{border-color:var(--gold);color:var(--gold)}
+.live-tab.is-on{background:var(--gold);border-color:var(--gold);color:#0a0d16}
+.live-refresh{margin-left:auto;background:transparent;border:1px dashed var(--line);color:var(--muted);padding:8px 14px;border-radius:999px;font-size:12.5px;cursor:pointer;font-family:inherit;transition:all .25s}
+.live-refresh:hover{border-color:var(--gold);color:var(--gold)}
+.live-list{list-style:none;display:flex;flex-direction:column;gap:2px;min-height:140px}
+.live-list li{border-bottom:1px dashed rgba(226,180,90,.14)}
+.live-list li:last-child{border-bottom:0}
+.live-list a{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:11px 4px;color:var(--fg);font-size:14px;line-height:1.45;transition:color .2s}
+.live-list a:hover{color:var(--gold)}
+.live-list time{flex-shrink:0;font-size:11px;color:var(--dim);letter-spacing:.4px;white-space:nowrap}
+.live-note{padding:16px 4px;font-size:13.5px;color:var(--muted);line-height:1.6}
+.live-note a{color:var(--gold)}
+.live-src{margin-top:12px;font-size:11px;color:var(--dim);letter-spacing:.4px}
+.live-spin{display:inline-block;width:12px;height:12px;border:2px solid var(--gold);border-top-color:transparent;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== RECURSOS ===== */
+.res-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:26px}
+.res-col{background:linear-gradient(165deg,rgba(15,23,42,.8),rgba(15,23,42,.5));border:1px solid var(--line);border-radius:16px;padding:24px}
+.res-col h3{font-size:13px;letter-spacing:2.4px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.res-list{list-style:none;display:flex;flex-direction:column;gap:4px}
+.res-list a{display:flex;flex-direction:column;gap:3px;padding:11px 12px;border-radius:10px;transition:background .25s,transform .25s;border:1px solid transparent}
+.res-list a:hover{background:rgba(226,180,90,.07);border-color:rgba(226,180,90,.25);transform:translateX(4px)}
+.res-list b{font-size:14.5px}
+.res-list span{font-size:12.5px;color:var(--muted);line-height:1.45}
+.res-list .go{font-size:11px;color:var(--gold);letter-spacing:.6px;font-weight:700}
+
+@media (max-width:700px){
+  .w-card{padding:16px}
+  .res-col{padding:18px}
+  .live-refresh{margin-left:0}
+}
 </style>
 </head>
 <body>
@@ -335,6 +383,7 @@ footer{border-top:1px solid var(--line);padding:50px 0 40px;background:rgba(0,0,
       <li><a href="index.html#videos">Vídeos</a></li>
       <li><a href="index.html#cronologia">Cronología</a></li>
       <li><a href="index.html#articulos">Artículos</a></li>
+      <li><a href="index.html#mundo">Mundo</a></li>
       <li><a href="index.html#canal">El canal</a></li>
       <li><a href="https://www.youtube.com/@Misteriologiachannel" target="_blank" rel="noopener">Suscribirse</a></li>
     </ul>
@@ -482,6 +531,64 @@ if(tl){
   const up=()=>{down=false;tl.classList.remove('grabbing')};
   tl.addEventListener('pointerup',up);tl.addEventListener('pointercancel',up);
   tl.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation()}},true);
+}
+/* ===== ACTUALIDAD EN VIVO ===== */
+const FEEDS={
+ casos:'"caso sin resolver" OR "desaparición sin resolver"',
+ mundo:'misterio OR inexplicable',
+ prensa:'paranormal OR ovni OR "hecho extraño"'
+};
+const feedCache={};let feedOn=null,feedLoaded=false;
+const liveList=document.getElementById('liveList'),liveSrc=document.getElementById('liveSrc');
+const dec=s=>s.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#39;|&apos;/g,"'").replace(/&quot;/g,'"');
+const fmtDate=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleDateString('es-ES',{day:'2-digit',month:'short'})+' · '+d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})};
+async function fetchFeed(key){
+ if(feedCache[key])return feedCache[key];
+ const gn='https://news.google.com/rss/search?q='+encodeURIComponent(FEEDS[key])+'&hl=es&gl=ES&ceid=ES:es';
+ try{
+  const r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(gn),{cache:'no-store'});
+  if(r.ok){
+   const doc=new DOMParser().parseFromString(await r.text(),'text/xml');
+   const items=Array.from(doc.querySelectorAll('item')).slice(0,8);
+   if(items.length)return items.map(it=>({t:(it.querySelector('title')||{}).textContent||'',l:(it.querySelector('link')||{}).textContent||'#',d:(it.querySelector('pubDate')||{}).textContent||''}));
+  }
+ }catch(e){}
+ try{
+  const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(gn)+'&count=8',{cache:'no-store'});
+  if(r.ok){const j=await r.json();
+   if(j.status==='ok'&&j.items&&j.items.length)return j.items.slice(0,8).map(it=>({t:it.title||'',l:it.link||'#',d:it.pubDate||''}));
+  }
+ }catch(e){}
+ return null;
+}
+function paintFeed(data){
+ if(!liveList)return;
+ if(!data){
+  liveList.innerHTML='<li class="live-note">No se han podido cargar las noticias ahora mismo (el servicio puede estar saturado). Mientras tanto, explora <a href="#recursos">prensa y archivos</a>: ahí nunca cierran.</li>';
+  if(liveSrc)liveSrc.textContent='';return;
+ }
+ liveList.innerHTML=data.map(n=>{
+  const href=/^https?:/.test(n.l)?n.l:'#';
+  return '<li><a href="'+href+'" target="_blank" rel="noopener"><span>'+dec(n.t).replace(/</g,'&lt;')+'</span><time>'+fmtDate(n.d)+'</time></a></li>';
+ }).join('');
+ if(liveSrc)liveSrc.textContent='Fuente: Google News · actualizado '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+}
+async function loadFeed(key){
+ feedOn=key;
+ document.querySelectorAll('.live-tab').forEach(b=>b.classList.toggle('is-on',b.dataset.feed===key));
+ if(liveList)liveList.innerHTML='<li class="live-note"><span class="live-spin"></span>Buscando últimas noticias…</li>';
+ let data=feedCache[key];
+ if(!data){data=await fetchFeed(key);if(data)feedCache[key]=data;}
+ if(feedOn===key)paintFeed(data);
+}
+if(liveList){
+ document.querySelectorAll('.live-tab').forEach(b=>b.addEventListener('click',()=>loadFeed(b.dataset.feed)));
+ const rb=document.getElementById('liveRefresh');
+ if(rb)rb.addEventListener('click',()=>{if(feedOn){delete feedCache[feedOn];loadFeed(feedOn)}else loadFeed('casos')});
+ const liveSec=document.getElementById('actualidad');
+ if(liveSec&&'IntersectionObserver' in window){
+  new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)&&!feedLoaded){feedLoaded=true;loadFeed('casos');o.disconnect()}},{rootMargin:'200px'}).observe(liveSec);
+ }else loadFeed('casos');
 }
 </script>
 </body>

@@ -323,6 +323,54 @@ footer{border-top:1px solid var(--line);padding:50px 0 40px;background:rgba(0,0,
   .reveal{opacity:1;transform:none;transition:none}
   html{scroll-behavior:auto}
 }
+/* ===== MUNDO ===== */
+.world-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:8px}
+.w-card{position:relative;background:linear-gradient(160deg,rgba(15,23,42,.82),rgba(15,23,42,.55));border:1px solid var(--line);border-radius:14px;padding:20px 20px 18px;display:flex;flex-direction:column;gap:8px;overflow:hidden;transition:transform .3s,border-color .3s}
+.w-card::after{content:"";position:absolute;top:-40px;right:-40px;width:110px;height:110px;border-radius:50%;background:radial-gradient(circle,var(--gold-a),transparent 70%);opacity:0;transition:opacity .4s}
+.w-card:hover{transform:translateY(-5px);border-color:var(--gold)}
+.w-card:hover::after{opacity:1}
+.w-tag{align-self:flex-start;font-size:10.5px;letter-spacing:1.6px;text-transform:uppercase;font-weight:800;color:var(--c,#e2b45a);border:1px solid color-mix(in srgb,var(--c,#e2b45a) 45%,transparent);background:color-mix(in srgb,var(--c,#e2b45a) 12%,transparent);padding:4px 9px;border-radius:999px}
+.w-card h3{font-size:17px;letter-spacing:-.2px;line-height:1.3}
+.w-card p{font-size:13.2px;line-height:1.55;color:var(--muted);flex:1}
+.w-go{font-size:12px;font-weight:700;color:var(--gold);letter-spacing:.4px}
+
+/* ===== ACTUALIDAD ===== */
+.live-box{background:linear-gradient(165deg,rgba(15,23,42,.85),rgba(15,23,42,.6));border:1px solid var(--line);border-radius:16px;padding:20px 22px;position:relative;overflow:hidden}
+.live-box::before{content:"";position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.live-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.live-tab{background:transparent;border:1px solid var(--line);color:var(--muted);padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:700;cursor:pointer;transition:all .25s;font-family:inherit}
+.live-tab:hover{border-color:var(--gold);color:var(--gold)}
+.live-tab.is-on{background:var(--gold);border-color:var(--gold);color:#0a0d16}
+.live-refresh{margin-left:auto;background:transparent;border:1px dashed var(--line);color:var(--muted);padding:8px 14px;border-radius:999px;font-size:12.5px;cursor:pointer;font-family:inherit;transition:all .25s}
+.live-refresh:hover{border-color:var(--gold);color:var(--gold)}
+.live-list{list-style:none;display:flex;flex-direction:column;gap:2px;min-height:140px}
+.live-list li{border-bottom:1px dashed rgba(226,180,90,.14)}
+.live-list li:last-child{border-bottom:0}
+.live-list a{display:flex;justify-content:space-between;gap:16px;align-items:baseline;padding:11px 4px;color:var(--fg);font-size:14px;line-height:1.45;transition:color .2s}
+.live-list a:hover{color:var(--gold)}
+.live-list time{flex-shrink:0;font-size:11px;color:var(--dim);letter-spacing:.4px;white-space:nowrap}
+.live-note{padding:16px 4px;font-size:13.5px;color:var(--muted);line-height:1.6}
+.live-note a{color:var(--gold)}
+.live-src{margin-top:12px;font-size:11px;color:var(--dim);letter-spacing:.4px}
+.live-spin{display:inline-block;width:12px;height:12px;border:2px solid var(--gold);border-top-color:transparent;border-radius:50%;animation:spin .8s linear infinite;vertical-align:-2px;margin-right:6px}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== RECURSOS ===== */
+.res-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:26px}
+.res-col{background:linear-gradient(165deg,rgba(15,23,42,.8),rgba(15,23,42,.5));border:1px solid var(--line);border-radius:16px;padding:24px}
+.res-col h3{font-size:13px;letter-spacing:2.4px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.res-list{list-style:none;display:flex;flex-direction:column;gap:4px}
+.res-list a{display:flex;flex-direction:column;gap:3px;padding:11px 12px;border-radius:10px;transition:background .25s,transform .25s;border:1px solid transparent}
+.res-list a:hover{background:rgba(226,180,90,.07);border-color:rgba(226,180,90,.25);transform:translateX(4px)}
+.res-list b{font-size:14.5px}
+.res-list span{font-size:12.5px;color:var(--muted);line-height:1.45}
+.res-list .go{font-size:11px;color:var(--gold);letter-spacing:.6px;font-weight:700}
+
+@media (max-width:700px){
+  .w-card{padding:16px}
+  .res-col{padding:18px}
+  .live-refresh{margin-left:0}
+}
 </style>
 </head>
 <body>
@@ -335,6 +383,7 @@ footer{border-top:1px solid var(--line);padding:50px 0 40px;background:rgba(0,0,
       <li><a href="#videos">Vídeos</a></li>
       <li><a href="#cronologia">Cronología</a></li>
       <li><a href="#articulos">Artículos</a></li>
+      <li><a href="#mundo">Mundo</a></li>
       <li><a href="#canal">El canal</a></li>
       <li><a href="https://www.youtube.com/@Misteriologiachannel" target="_blank" rel="noopener">Suscribirse</a></li>
     </ul>
@@ -1121,6 +1170,109 @@ footer{border-top:1px solid var(--line);padding:50px 0 40px;background:rgba(0,0,
     </div>
   </section>
 
+  <!-- MUNDO -->
+  <section id="mundo">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Más allá del canal</p>
+        <h2>Misterios del mundo</h2>
+        <p class="lead">Los casos y fenómenos que el planeta lleva décadas sin resolver:
+        desapariciones célebres, cifras imposibles y lugares que desafían la lógica.
+        Cada ficha enlaza a su fuente documental.</p>
+      </div>
+      <div class="world-grid">
+    <a class="w-card reveal" href="https://es.wikipedia.org/wiki/Vuelo_370_de_Malaysia_Airlines" target="_blank" rel="noopener"><span class="w-tag" style="--c:#ef4444">Desaparición</span><h3>Vuelo MH370</h3><p>El Boeing de Malaysia Airlines desapareció el8 de marzo de2014 con239 personas a bordo. Es el mayor misterio de la aviación moderna: los restos hallados en África no han explicado su ruta final.</p><span class="w-go">Leer la fuente →</span></a>
+        <a class="w-card reveal" href="https://es.wikipedia.org/wiki/D.B._Cooper" target="_blank" rel="noopener"><span class="w-tag" style="--c:#f97316">Crimen</span><h3>D.B. Cooper</h3><p>Un hombre secuestró un avión en1971, cobró200.000 dólares y se lanzó en paracaídas sobre la noche de Oregón. Nunca fue identificado ni detenido.</p><span class="w-go">Leer la fuente →</span></a>
+        <a class="w-card reveal" href="https://es.wikipedia.org/wiki/Mujer_de_Isdal" target="_blank" rel="noopener"><span class="w-tag" style="--c:#f97316">Crimen</span><h3>Mujer de Isdal</h3><p>Cadáver femenino encontrado en un fiordo de Noruega en1970, con documentos quemados y un expediente que la policía nunca cerró: ¿espía? ¿suicidio? ¿asesinato?</p><span class="w-go">Leer la fuente →</span></a>
+        <a class="w-card reveal" href="https://en.wikipedia.org/wiki/Somerton_Man" target="_blank" rel="noopener"><span class="w-tag" style="--c:#f97316">Crimen</span><h3>Hombre de Somerton</h3><p>Un desconocido apareció muerto en una playa de Australia en1948 sin identificación y con un cifrado escondido en un libro. El ADN de2022 apuntó a un nombre, pero el misterio persiste.</p><span class="w-go">Leer la fuente →</span></a>
+        <a class="w-card reveal" href="https://es.wikipedia.org/wiki/Jack_el_Destripador" target="_blank" rel="noopener"><span class="w-tag" style="--c:#f97316">Crimen</span><h3>Jack el Destripador</h3><p>El asesino en serie más famoso de la historia aterrorizó Whitechapel en1888 y jamás fue atrapado. Sus cartas a la prensa siguen estudiándose.</p><span class="w-go">Leer la fuente →</span></a>
+        <a class="w-card reveal" href="https://es.wikipedia.org/wiki/Islas_Flannan" target="_blank" rel="noopener"><span class="w-tag" style="--c:#06b6d4">Misterio</span><h3>Faro de las Flannan</h3><p>Tres fareros desaparecieron en1900 en una remota isla escocesa: el diario terminaba a medias y una tormenta pareció llevarselo todo… menos el peso del misterio.</p><span class="w-go">Leer la fuente →</span></a>
+        <a class="w-card reveal" href="https://en.wikipedia.org/wiki/Dyatlov_Pass_incident" target="_blank" rel="noopener"><span class="w-tag" style="--c:#06b6d4">Misterio</span><h3>Paso de Dyatlov</h3><p>Nueve excursionistas murieron en los Urales en1959 en circunstancias tan extrañas (tienda cortada por dentro, huida descalza a la nieve) que ni la investigación soviética lo explicó del todo.</p><span class="w-go">Leer la fuente →</span></a>
+        <a class="w-card reveal" href="https://es.wikipedia.org/wiki/Sábana_Santa_de_Turín" target="_blank" rel="noopener"><span class="w-tag" style="--c:#a855f7">Reliquia</span><h3>Sábana Santa de Turín</h3><p>La tela que, según la tradición, guardó el rostro de Jesús presenta una imagen fantasmal y dataciones que siguen debatiendo a científicos y fe.</p><span class="w-go">Leer la fuente →</span></a>
+        <a class="w-card reveal" href="https://es.wikipedia.org/wiki/Kryptos" target="_blank" rel="noopener"><span class="w-tag" style="--c:#eab308">Cifra</span><h3>Kryptos</h3><p>Una escultura en la sede de la CIA con tres de sus cuatro mensajes ya descifrados. El cuarto lleva décadas sin romperse y su autor se negó a dar pistas.</p><span class="w-go">Leer la fuente →</span></a>
+        <a class="w-card reveal" href="https://es.wikipedia.org/wiki/Isla_Oak" target="_blank" rel="noopener"><span class="w-tag" style="--c:#22c55e">Tesoro</span><h3>Isla Oak</h3><p>Un pozo con capas de madera, metales y siglos de excavaciones en Nueva Escocia. ¿Tesoro templario? ¿trampa natural? La isla se ha tragado máquinas y fortunas.</p><span class="w-go">Leer la fuente →</span></a>
+        <a class="w-card reveal" href="https://es.wikipedia.org/wiki/Triángulo_de_las_Bermudas" target="_blank" rel="noopener"><span class="w-tag" style="--c:#14b8a6">Lugar</span><h3>Triángulo de las Bermudas</h3><p>Zona del Atlántico donde aviones y barcos desaparecieron sin dejar rastro… según la leyenda. La ciencia lo explica con tormentas y errores humanos; el mito resiste.</p><span class="w-go">Leer la fuente →</span></a>
+        <a class="w-card reveal" href="https://es.wikipedia.org/wiki/Zona_del_Silencio" target="_blank" rel="noopener"><span class="w-tag" style="--c:#14b8a6">Lugar</span><h3>Zona del Silencio</h3><p>Un territorio en el desierto de Mapimí (México) donde, según relatos, las radiofrecuencias fallan y la brújula se vuelve loca. ¿Resonancia magnética? ¿Experimento militar?</p><span class="w-go">Leer la fuente →</span></a>
+        <a class="w-card reveal" href="https://es.wikipedia.org/wiki/Göbekli_Tepe" target="_blank" rel="noopener"><span class="w-tag" style="--c:#eab308">Arqueología</span><h3>Göbekli Tepe</h3><p>El templo más antiguo del mundo (9.600 a.C.) apareció en Turquía enterrado a propósito. Los cazadores-recolectores no deberían haber podido levantarlo.</p><span class="w-go">Leer la fuente →</span></a>
+        <a class="w-card reveal" href="https://es.wikipedia.org/wiki/Baalbek" target="_blank" rel="noopener"><span class="w-tag" style="--c:#eab308">Arqueología</span><h3>Baalbek</h3><p>Templo romano sobre cimientos fenicios con bloques de20 toneladas… y uno de casi1.000 que nadie sabe cómo movió la antigüedad.</p><span class="w-go">Leer la fuente →</span></a>
+        <a class="w-card reveal" href="https://es.wikipedia.org/wiki/Puma_Punku" target="_blank" rel="noopener"><span class="w-tag" style="--c:#eab308">Arqueología</span><h3>Puma Punku</h3><p>Ruinas a3.800 metros en Bolivia con bloques cortados con precisión milimétrica y encajes imposibles para la tecnología de la época.</p><span class="w-go">Leer la fuente →</span></a>
+        <a class="w-card reveal" href="https://es.wikipedia.org/wiki/Isla_de_Pascua" target="_blank" rel="noopener"><span class="w-tag" style="--c:#eab308">Arqueología</span><h3>Moáis de Rapa Nui</h3><p>Mil gigantes de piedra en Isla de Pascua que supuestamente «caminaron» hasta su lugar. ¿Cómo los movió una isla sin ruedas ni animales de tiro?</p><span class="w-go">Leer la fuente →</span></a>
+        <a class="w-card reveal" href="https://es.wikipedia.org/wiki/Lago_Ness" target="_blank" rel="noopener"><span class="w-tag" style="--c:#22c55e">Criptozoología</span><h3>Lago Ness</h3><p>El monstruo más famoso del mundo vive —según miles de testigos— en las aguas escocesas desde el siglo VI. Las sonares nunca lo han encontrado, pero las fotos nunca faltan.</p><span class="w-go">Leer la fuente →</span></a>
+        <a class="w-card reveal" href="https://es.wikipedia.org/wiki/Área_51" target="_blank" rel="noopener"><span class="w-tag" style="--c:#14b8a6">Lugar</span><h3>Área 51</h3><p>La base secreta de EE. UU. que alimenta cada teoría ovni de los últimos70 años. El Pentágono la desclasificó… para confirmar que existe, no que haya alienígenas.</p><span class="w-go">Leer la fuente →</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACTUALIDAD -->
+  <section id="actualidad">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">En directo</p>
+        <h2>Actualidad misteriosa</h2>
+        <p class="lead">Últimas noticias de casos, fenómenos y sucesos inexplicables,
+        recogidas de la prensa mundial. Se actualiza sola.</p>
+      </div>
+      <div class="live-box reveal">
+        <div class="live-tabs">
+          <button class="live-tab is-on" data-feed="casos">🔍 Casos sin resolver</button>
+          <button class="live-tab" data-feed="mundo">🌍 Misterios</button>
+          <button class="live-tab" data-feed="prensa">📰 Lo extraño en prensa</button>
+          <button class="live-refresh" id="liveRefresh">⟳ Actualizar</button>
+        </div>
+        <ul class="live-list" id="liveList">
+          <li class="live-note">Baja un poco: las noticias se cargan solas al llegar aquí.</li>
+        </ul>
+        <p class="live-src" id="liveSrc"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECURSOS -->
+  <section id="recursos">
+    <div class="wrap">
+      <div class="sec-head reveal">
+        <p class="kicker">Investiga por tu cuenta</p>
+        <h2>Prensa, webs y archivos</h2>
+        <p class="lead">Dónde leer casos de todo el mundo y dónde encontrar los
+        documentos originales: hemerotecas digitalizadas, expedientes desclasificados
+        y archivos de todo el planeta.</p>
+      </div>
+      <div class="res-cols">
+        <div class="res-col reveal">
+          <h3>📰 Prensa y webs</h3>
+          <ul class="res-list">
+    <li><a href="https://www.atlasobscura.com/" target="_blank" rel="noopener"><b>Atlas Obscura</b><span>El atlas mundial de lo extraño: lugares, historias y hallazgos raros.</span><span class="go">Abrir →</span></a></li>
+          <li><a href="https://www.theguardian.com/weird-news" target="_blank" rel="noopener"><b>The Guardian — Weird news</b><span>La sección de lo insólito de uno de los grandes diarios.</span><span class="go">Abrir →</span></a></li>
+          <li><a href="https://www.history.com/" target="_blank" rel="noopener"><b>History.com</b><span>Historia real, casos y sucesos explicados por History Channel.</span><span class="go">Abrir →</span></a></li>
+          <li><a href="https://www.nationalgeographic.es/" target="_blank" rel="noopener"><b>National Geographic España</b><span>Ciencia, arqueología y exploración en español.</span><span class="go">Abrir →</span></a></li>
+          <li><a href="https://www.smithsonianmag.com/" target="_blank" rel="noopener"><b>Smithsonian Magazine</b><span>Historia y ciencia con la mirada del museo más famoso del mundo.</span><span class="go">Abrir →</span></a></li>
+          <li><a href="https://muyinteresante.es/" target="_blank" rel="noopener"><b>Muy Interesante</b><span>La referencia española de misterios, ciencia y curiosidades.</span><span class="go">Abrir →</span></a></li>
+          <li><a href="https://www.xatakaciencia.com/" target="_blank" rel="noopener"><b>Xataka</b><span>Ciencia y tecnología explicadas con rigor (y algo de misterio).</span><span class="go">Abrir →</span></a></li>
+          <li><a href="https://www.livescience.com/" target="_blank" rel="noopener"><b>Live Science</b><span>Descubrimientos y fenómenos que la ciencia aún discute.</span><span class="go">Abrir →</span></a></li>
+          <li><a href="https://www.quo.es/" target="_blank" rel="noopener"><b>Quo</b><span>Curiosidades, ciencia y lo más raro del mundo, en español.</span><span class="go">Abrir →</span></a></li>
+          <li><a href="https://mysteriousuniverse.org/" target="_blank" rel="noopener"><b>Mysterious Universe</b><span>Misterios, paranormalia y casos raros, en inglés.</span><span class="go">Abrir →</span></a></li>
+          <li><a href="https://www.historytoday.com/" target="_blank" rel="noopener"><b>History Today</b><span>Los casos históricos contados desde su propia época.</span><span class="go">Abrir →</span></a></li>
+          </ul>
+        </div>
+        <div class="res-col reveal">
+          <h3>🗂 Archivos y documentos</h3>
+          <ul class="res-list">
+    <li><a href="https://hemerotecadigital.bne.es/" target="_blank" rel="noopener"><b>Hemeroteca Digital (BNE)</b><span>Casi114 millones de páginas de prensa española, con búsqueda por texto (OCR).</span><span class="go">Abrir →</span></a></li>
+          <li><a href="https://ahcbdigital.bcn.cat/hemeroteca" target="_blank" rel="noopener"><b>Hemeroteca de Barcelona (AHCB)</b><span>La prensa histórica barcelonina digitalizada, consulta libre.</span><span class="go">Abrir →</span></a></li>
+          <li><a href="https://pares.mcu.es/" target="_blank" rel="noopener"><b>PARES — Archivos Españoles</b><span>Expedientes, procesos y documentos de los archivos de España.</span><span class="go">Abrir →</span></a></li>
+          <li><a href="https://chroniclingamerica.loc.gov/" target="_blank" rel="noopener"><b>Chronicling America (EE. UU.)</b><span>Periódicos de EE. UU. de1836 a1922, gratis, Biblioteca del Congreso.</span><span class="go">Abrir →</span></a></li>
+          <li><a href="https://gallica.bnf.fr/" target="_blank" rel="noopener"><b>Gallica (Francia)</b><span>La biblioteca digital de la BnF: prensa, mapas y manuscritos.</span><span class="go">Abrir →</span></a></li>
+          <li><a href="https://archive.org/" target="_blank" rel="noopener"><b>Internet Archive</b><span>El archivo de internet: libros, vídeos y páginas que ya no existen.</span><span class="go">Abrir →</span></a></li>
+          <li><a href="https://www.europeana.eu/" target="_blank" rel="noopener"><b>Europeana</b><span>Cultura europea digitalizada desde más de1.000 archivos.</span><span class="go">Abrir →</span></a></li>
+          <li><a href="https://vault.fbi.gov/" target="_blank" rel="noopener"><b>FBI — The Vault</b><span>Los expedientes desclasificados del FBI, caso a caso.</span><span class="go">Abrir →</span></a></li>
+          <li><a href="https://www.cia.gov/readingroom/" target="_blank" rel="noopener"><b>CIA — Reading Room</b><span>Documentos desclasificados de la CIA (sí, también los de ovnis).</span><span class="go">Abrir →</span></a></li>
+          <li><a href="https://www.nationalarchives.gov.uk/" target="_blank" rel="noopener"><b>The National Archives (UK)</b><span>Los archivos oficiales del Reino Unido.</span><span class="go">Abrir →</span></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- GENERADOR -->
   <section id="generador">
     <div class="wrap" style="text-align:center">
@@ -1293,6 +1445,64 @@ if(tl){
   const up=()=>{down=false;tl.classList.remove('grabbing')};
   tl.addEventListener('pointerup',up);tl.addEventListener('pointercancel',up);
   tl.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation()}},true);
+}
+/* ===== ACTUALIDAD EN VIVO ===== */
+const FEEDS={
+ casos:'"caso sin resolver" OR "desaparición sin resolver"',
+ mundo:'misterio OR inexplicable',
+ prensa:'paranormal OR ovni OR "hecho extraño"'
+};
+const feedCache={};let feedOn=null,feedLoaded=false;
+const liveList=document.getElementById('liveList'),liveSrc=document.getElementById('liveSrc');
+const dec=s=>s.replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#39;|&apos;/g,"'").replace(/&quot;/g,'"');
+const fmtDate=s=>{const d=new Date(s);return isNaN(d)?'':d.toLocaleDateString('es-ES',{day:'2-digit',month:'short'})+' · '+d.toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'})};
+async function fetchFeed(key){
+ if(feedCache[key])return feedCache[key];
+ const gn='https://news.google.com/rss/search?q='+encodeURIComponent(FEEDS[key])+'&hl=es&gl=ES&ceid=ES:es';
+ try{
+  const r=await fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(gn),{cache:'no-store'});
+  if(r.ok){
+   const doc=new DOMParser().parseFromString(await r.text(),'text/xml');
+   const items=Array.from(doc.querySelectorAll('item')).slice(0,8);
+   if(items.length)return items.map(it=>({t:(it.querySelector('title')||{}).textContent||'',l:(it.querySelector('link')||{}).textContent||'#',d:(it.querySelector('pubDate')||{}).textContent||''}));
+  }
+ }catch(e){}
+ try{
+  const r=await fetch('https://api.rss2json.com/v1/api.json?rss_url='+encodeURIComponent(gn)+'&count=8',{cache:'no-store'});
+  if(r.ok){const j=await r.json();
+   if(j.status==='ok'&&j.items&&j.items.length)return j.items.slice(0,8).map(it=>({t:it.title||'',l:it.link||'#',d:it.pubDate||''}));
+  }
+ }catch(e){}
+ return null;
+}
+function paintFeed(data){
+ if(!liveList)return;
+ if(!data){
+  liveList.innerHTML='<li class="live-note">No se han podido cargar las noticias ahora mismo (el servicio puede estar saturado). Mientras tanto, explora <a href="#recursos">prensa y archivos</a>: ahí nunca cierran.</li>';
+  if(liveSrc)liveSrc.textContent='';return;
+ }
+ liveList.innerHTML=data.map(n=>{
+  const href=/^https?:/.test(n.l)?n.l:'#';
+  return '<li><a href="'+href+'" target="_blank" rel="noopener"><span>'+dec(n.t).replace(/</g,'&lt;')+'</span><time>'+fmtDate(n.d)+'</time></a></li>';
+ }).join('');
+ if(liveSrc)liveSrc.textContent='Fuente: Google News · actualizado '+new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});
+}
+async function loadFeed(key){
+ feedOn=key;
+ document.querySelectorAll('.live-tab').forEach(b=>b.classList.toggle('is-on',b.dataset.feed===key));
+ if(liveList)liveList.innerHTML='<li class="live-note"><span class="live-spin"></span>Buscando últimas noticias…</li>';
+ let data=feedCache[key];
+ if(!data){data=await fetchFeed(key);if(data)feedCache[key]=data;}
+ if(feedOn===key)paintFeed(data);
+}
+if(liveList){
+ document.querySelectorAll('.live-tab').forEach(b=>b.addEventListener('click',()=>loadFeed(b.dataset.feed)));
+ const rb=document.getElementById('liveRefresh');
+ if(rb)rb.addEventListener('click',()=>{if(feedOn){delete feedCache[feedOn];loadFeed(feedOn)}else loadFeed('casos')});
+ const liveSec=document.getElementById('actualidad');
+ if(liveSec&&'IntersectionObserver' in window){
+  new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)&&!feedLoaded){feedLoaded=true;loadFeed('casos');o.disconnect()}},{rootMargin:'200px'}).observe(liveSec);
+ }else loadFeed('casos');
 }
 </script>
 </body>
